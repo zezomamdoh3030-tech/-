@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>مسار البرمجة</title>
+<style>
+:root{--bg:#0b1224;--panel:#131f3b;--panel2:#19294b;--line:#2b3b60;--txt:#f4f7ff;--muted:#aebbd5;--blue:#5b9cff;--cyan:#54e0d0;--gold:#ffc76b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 80% 0%,#1d3764 0,#0b1224 42%);color:var(--txt);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#07152b;font-size:25px;font-weight:bold}
+h1{font-size:22px;margin:0}.tag{color:var(--muted);font-size:13px;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:var(--cyan);font-size:12px}
+main{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.card{background:linear-gradient(160deg,rgba(25,41,75,.96),rgba(16,27,53,.97));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 45px #0003}
+h2{font-size:19px;margin:0 0 8px}.desc{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 20px}
+label{display:block;font-size:13px;color:#dce6fa;margin:15px 0 8px}
+input,textarea{width:100%;border:1px solid #3a4c73;background:#0c1730;color:white;border-radius:12px;padding:14px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5b9cff22}
+button{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{width:100%;margin-top:18px;background:linear-gradient(90deg,var(--blue),var(--cyan));color:#07152b}
+.secondary{background:#24385f;color:white;border:1px solid #405782}
+.note{font-size:12px;color:var(--gold);line-height:1.8;margin-top:13px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#0c1730;border:1px solid var(--line);padding:14px 8px;border-radius:15px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--cyan);margin-bottom:5px}.stat span{font-size:11px;color:var(--muted)}
+.status{border-radius:13px;padding:13px;background:#102c3b;color:var(--cyan);font-size:13px;line-height:1.8}
+.progress{height:9px;background:#0a142a;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s}
+.codebox{margin-top:16px}.codebox textarea{min-height:135px;direction:ltr;text-align:left;font-family:monospace}
+.result{white-space:pre-wrap;background:#091326;border:1px solid var(--line);padding:13px;border-radius:12px;color:#c9f7e9;font-size:13px;line-height:1.7;margin-top:12px}
+footer{text-align:center;color:#8191b1;font-size:11px;padding:22px 0}
+@media(max-width:760px){main{grid-template-columns:1fr}.wrap{padding:15px}.card{padding:18px}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">&lt;/&gt;</div><div><h1>مسار البرمجة</h1><div class="tag">خطوتك لفهم البرمجة وحل التمارين بثقة</div></div></div>
+ <div class="pill">مساعد تعليمي</div>
+</header>
+<main>
+<section class="card" id="loginCard">
+ <h2>تسجيل الدخول</h2>
+ <p class="desc">اكتب كود الطالب وكلمة مرور حسابك في «مسار البرمجة» للمتابعة.</p>
+ <form id="loginForm">
+  <label for="studentCode">كود الطالب</label>
+  <input id="studentCode" autocomplete="username" placeholder="اكتب كود الطالب" required maxlength="40">
+  <label for="sitePassword">كلمة المرور</label>
+  <input id="sitePassword" type="password" autocomplete="current-password" placeholder="كلمة مرور مسار البرمجة" required>
+  <button class="primary" type="submit">دخول</button>
+ </form>
+ <p class="note">تنبيه: لا تكتب هنا كلمة مرور منصة QUREO أو أي منصة خارجية. هذه واجهة تجريبية، ولا ترسل بياناتك إلى أي خادم.</p>
+</section>
+<section class="card" id="queueCard">
+ <h2>دورك في مسار البرمجة</h2>
+ <p class="desc">بعد تسجيل الدخول التجريبي، سيظهر ترتيب انتظار توضيحي.</p>
+ <div class="stats">
+  <div class="stat"><strong id="ahead">—</strong><span>أمامك</span></div>
+  <div class="stat"><strong id="position">—</strong><span>ترتيبك</span></div>
+  <div class="stat"><strong id="eta">—</strong><span>الوقت المتوقع</span></div>
+ </div>
+ <div class="status" id="queueStatus">سجّل الدخول لعرض حالة الطلب.</div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <button class="secondary" id="leaveBtn" style="width:100%" disabled>مغادرة الطابور</button>
+ <p class="note">الطابور في هذه النسخة تجريبي ومحلي على جهازك؛ عرض ترتيب حقيقي مشترك بين الطلاب يحتاج إلى خادم وقاعدة بيانات.</p>
+</section>
+<section class="card codebox" id="helperCard" style="grid-column:1/-1">
+ <h2>مساعد الأكواد</h2>
+ <p class="desc">الصق الكود الذي تعمل عليه، وسيجري فحصًا أوليًا بسيطًا ويعرض لك إرشادات تساعدك على فهمه وتصحيحه.</p>
+ <label for="codeInput">الكود البرمجي</label>
+ <textarea id="codeInput" placeholder="اكتب أو الصق الكود هنا..."></textarea>
+ <button class="primary" id="checkBtn">فحص الكود</button>
+ <div class="result hidden" id="result"></div>
+</section>
+</main>
+<footer>مسار البرمجة © 2026 — نسخة أولية تجريبية</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let timer=null,remaining=0;
+$('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const code=$('studentCode').value.trim(), pass=$('sitePassword').value;
+ if(!code||!pass)return;
+ $('loginCard').classList.add('hidden');
+ $('queueStatus').textContent='تم تسجيل الدخول للنسخة التجريبية. تم وضع طلبك في الطابور.';
+ // A clearly labelled local demo; no network calls or credential storage.
+ const ahead= Math.floor(Math.random()*18)+3;
+ $('ahead').textContent=ahead;
+ $('position').textContent=ahead+1;
+ remaining=ahead*2;
+ $('eta').textContent=remaining+' د';
+ $('bar').style.width='0%';
+ $('leaveBtn').disabled=false;
+ timer=setInterval(()=>{
+   if(remaining>0){remaining--; $('eta').textContent=remaining+' د';}
+   const total=ahead*2||1;
+   $('bar').style.width=((total-remaining)/total*100)+'%';
+   if(remaining===0){clearInterval(timer);$('queueStatus').textContent='وصلت إلى بداية الطابور التجريبي. يمكنك الآن مراجعة كودك في مساعد الأكواد.';$('ahead').textContent='0';$('position').textContent='1';}
+ },60000);
+});
+$('leaveBtn').addEventListener('click',()=>{
+ if(timer)clearInterval(timer);
+ $('queueStatus').textContent='غادرت الطابور التجريبي.';
+ $('ahead').textContent='—';$('position').textContent='—';$('eta').textContent='—';$('bar').style.width='0%';$('leaveBtn').disabled=true;
+});
+$('checkBtn').addEventListener('click',()=>{
+ const code=$('codeInput').value, out=$('result');out.classList.remove('hidden');
+ if(!code.trim()){out.textContent='اكتب الكود أولًا.';return;}
+ const checks=[];
+ if((code.match(/{/g)||[]).length!==(code.match(/}/g)||[]).length)checks.push('راجع الأقواس المعقوفة { }؛ عدد الفتح والإغلاق غير متساوٍ.');
+ if((code.match(/\(/g)||[]).length!==(code.match(/\)/g)||[]).length)checks.push('راجع الأقواس العادية ( )؛ عدد الفتح والإغلاق غير متساوٍ.');
+ if(code.includes('console.log'))checks.push('تم العثور على console.log — يمكنك استخدامه لمتابعة قيمة المتغيرات أثناء التجربة.');
+ if(!checks.length)checks.push('لم يظهر خطأ شكلي واضح في الفحص الأولي. هذا لا يضمن أن الحل صحيح؛ جرّبه على أمثلة وافهم المطلوب.');
+ out.textContent=checks.join('\\n');
+});
+</script>
+</body>
+</html>
